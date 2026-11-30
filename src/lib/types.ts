@@ -22,3 +22,29 @@ export type AuthData = {
   role: string;
   privileges: string[];
 }
+
+export type SettingsValue = string;
+
+/**
+ * Набор пользовательских настроек, возвращаемый AuthService.
+ * Известные ключи типизированы (language), новые настройки добавляются
+ * на стороне сервера и доступны по произвольному ключу.
+ */
+export interface UserSettings {
+    language?: SettingsValue;
+    [key: string]: SettingsValue | undefined;
+}
+
+export type SettingKey = keyof UserSettings;
+
+export type SettingsPatch = Record<string, SettingsValue>;
+
+export interface SettingMeta {
+    key: string;
+    default: SettingsValue;
+    allowed_values?: SettingsValue[] | null;
+}
+
+export interface SettingsMeta {
+    settings: SettingMeta[];
+}

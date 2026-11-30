@@ -6,6 +6,8 @@ export {apiFetch} from './lib/helpers/fatch'
 export {handleCallback} from './lib/helpers/handleCallback'
 export {login, logout} from './lib/helpers/login'
 export {refreshToken} from './lib/helpers/refresh'
+export {getSettings, getSetting, getSettingsMeta, updateSettings, updateSetting, createSettingsApi} from './lib/helpers/settings'
+export type {UserSettings, SettingsPatch, SettingsValue, SettingMeta, SettingsMeta} from './lib/types'
 
 export {AuthContext} from './lib/react/AuthContext'
 export {AuthProvider} from './lib/react/AuthProvider'
